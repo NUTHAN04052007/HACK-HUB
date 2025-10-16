@@ -1,0 +1,4 @@
+=== HackHub Web Server Started ===
+Server running on: http://localhost:8080
+Open your browser and navigate to: http://localhost:8080
+Press Ctrl+C to stop the server

@@ -1,0 +1,5 @@
+com\hackathonfinder\model\HackathonResult$Result.class
+com\hackathonfinder\model\HackathonResult.class
+com\hackathonfinder\model\Hackathon.class
+com\hackathonfinder\model\UserRole.class
+com\hackathonfinder\model\User.class

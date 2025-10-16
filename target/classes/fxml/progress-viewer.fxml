@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hackathonfinder.gui.ProgressViewerController">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-width: 0 0 1 0;">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label fx:id="userNameLabel" text="User's Progress Dashboard" textFill="#2c3e50">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            
+            <!-- Statistics Cards -->
+            <HBox spacing="20.0" alignment="CENTER">
+               <children>
+                  <!-- Total Hackathons Card -->
+                  <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #ffffff; -fx-border-color: #e9ecef; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 4, 0, 0, 2);" prefWidth="150.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label text="Total Hackathons" textFill="#6c757d">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="totalHackathonsLabel" text="0" textFill="#2c3e50">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Total Wins Card -->
+                  <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #ffffff; -fx-border-color: #e9ecef; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 4, 0, 0, 2);" prefWidth="150.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label text="Total Wins" textFill="#6c757d">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="totalWinsLabel" text="0" textFill="#28a745">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Total Points Card -->
+                  <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #ffffff; -fx-border-color: #e9ecef; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 4, 0, 0, 2);" prefWidth="150.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label text="Total Points" textFill="#6c757d">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="totalPointsLabel" text="0" textFill="#007bff">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Win Rate Card -->
+                  <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #ffffff; -fx-border-color: #e9ecef; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 4, 0, 0, 2);" prefWidth="180.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label text="Win Rate" textFill="#6c757d">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="winRateLabel" text="0.0%" textFill="#2c3e50">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                        <ProgressBar fx:id="winRateProgressBar" prefWidth="140.0" progress="0.0" style="-fx-accent: #4CAF50;" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   
+   <center>
+      <ScrollPane fitToWidth="true" style="-fx-background-color: #f8f9fa;">
+         <content>
+            <VBox fx:id="chartsContainer" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <!-- Top Charts Row -->
+                  <HBox fx:id="topChartsContainer" spacing="20.0" alignment="CENTER">
+                     <!-- Charts will be added programmatically -->
+                  </HBox>
+                  
+                  <!-- Bottom Charts Row -->
+                  <VBox fx:id="bottomChartsContainer" spacing="20.0">
+                     <!-- Charts will be added programmatically -->
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   
+   <bottom>
+      <HBox spacing="10.0" alignment="CENTER_RIGHT" style="-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-width: 1 0 0 0;">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+            <Button onAction="#handleRefresh" text="Refresh Data" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-background-radius: 4; -fx-padding: 8 16;">
+               <font>
+                  <Font size="12.0" />
+               </font>
+            </Button>
+            <Button onAction="#handleExportData" text="Export Data" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-background-radius: 4; -fx-padding: 8 16;">
+               <font>
+                  <Font size="12.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

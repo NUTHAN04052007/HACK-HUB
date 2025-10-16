@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  hackhub-app:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+    container_name: hackhub-application
+    environment:
+      - HEADLESS=false
+      - DATABASE_PATH=/app/data/hackhub.db
+      - JAVA_OPTS=-Djava.awt.headless=false -Dprism.order=sw
+    volumes:
+      - hackhub-data:/app/data
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    network_mode: host
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    
+  # Optional: MySQL database for production use
+  hackhub-mysql:
+    image: mysql:8.0
+    container_name: hackhub-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: hackhub_root_password
+      MYSQL_DATABASE: hackhub
+      MYSQL_USER: hackhub_user
+      MYSQL_PASSWORD: hackhub_password
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    profiles:
+      - mysql
+    
+  # Optional: PostgreSQL database alternative
+  hackhub-postgres:
+    image: postgres:15
+    container_name: hackhub-postgres
+    environment:
+      POSTGRES_DB: hackhub
+      POSTGRES_USER: hackhub_user
+      POSTGRES_PASSWORD: hackhub_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    profiles:
+      - postgres
+      
+  # Optional: Redis for caching and session management
+  hackhub-redis:
+    image: redis:7-alpine
+    container_name: hackhub-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    profiles:
+      - redis
+      
+  # Optional: Nginx reverse proxy
+  hackhub-nginx:
+    image: nginx:alpine
+    container_name: hackhub-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - hackhub-app
+    restart: unless-stopped
+    profiles:
+      - nginx
+
+volumes:
+  hackhub-data:
+    driver: local
+  mysql-data:
+    driver: local
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+
+networks:
+  default:
+    name: hackhub-network
